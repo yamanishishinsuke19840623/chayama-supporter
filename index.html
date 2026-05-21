@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>茶山サポーター | 帰ってくる仲間に、なりませんか。</title>
+  <meta name="description" content="下関・茶山通りを、離れていても応援できる。茶山サポーターは、関係人口としてまちに関わる新しい仕組みです。">
+  <style>
+    :root {
+      --color-primary: #3d6b4f;
+      --color-accent: #c8963e;
+      --color-dark: #2c2416;
+      --color-light: #f7f3ec;
+      --color-mid: #e8dfd0;
+      --font-main: 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Meiryo', sans-serif;
+      --font-heading: 'Hiragino Mincho ProN', 'Yu Mincho', 'Georgia', serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font-main);
+      background: var(--color-light);
+      color: var(--color-dark);
+      line-height: 1.8;
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      position: relative;
+      height: 100svh;
+      min-height: 600px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 0 0 80px;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(160deg, #2c3e2d 0%, #4a6741 40%, #8b9e5a 100%);
+    }
+
+    .hero-bg img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.55;
+      display: block;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(44,36,22,0.85) 0%, rgba(44,36,22,0.1) 60%);
+    }
+
+    .hero-content {
+      position: relative;
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 0 24px;
+      width: 100%;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: var(--color-accent);
+      color: #fff;
+      font-size: 12px;
+      letter-spacing: 0.15em;
+      padding: 5px 14px;
+      border-radius: 2px;
+      margin-bottom: 20px;
+    }
+
+    .hero-copy {
+      font-family: var(--font-heading);
+      font-size: clamp(36px, 7vw, 68px);
+      font-weight: 400;
+      color: #fff;
+      line-height: 1.3;
+      letter-spacing: 0.04em;
+      margin-bottom: 20px;
+    }
+
+    .hero-sub {
+      color: rgba(255,255,255,0.82);
+      font-size: clamp(14px, 2.5vw, 18px);
+      letter-spacing: 0.08em;
+      margin-bottom: 40px;
+    }
+
+    .btn-hero {
+      display: inline-block;
+      background: var(--color-accent);
+      color: #fff;
+      padding: 16px 40px;
+      border-radius: 3px;
+      text-decoration: none;
+      font-size: 16px;
+      letter-spacing: 0.1em;
+      transition: opacity 0.2s;
+    }
+    .btn-hero:hover { opacity: 0.85; }
+
+    /* ===== SECTION BASE ===== */
+    section { padding: 80px 24px; }
+
+    .inner {
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-size: 11px;
+      letter-spacing: 0.25em;
+      color: var(--color-primary);
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    h2 {
+      font-family: var(--font-heading);
+      font-size: clamp(26px, 4vw, 40px);
+      font-weight: 400;
+      line-height: 1.4;
+      letter-spacing: 0.04em;
+      margin-bottom: 28px;
+    }
+
+    p { margin-bottom: 16px; font-size: 16px; }
+
+    /* ===== ABOUT ===== */
+    .about {
+      background: #fff;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: center;
+      margin-top: 40px;
+    }
+
+    .about-photo {
+      aspect-ratio: 4/3;
+      overflow: hidden;
+      border-radius: 4px;
+    }
+
+    .about-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* 画像プレースホルダー */
+    .photo-placeholder {
+      width: 100%;
+      height: 100%;
+      background: var(--color-mid);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #999;
+      font-size: 13px;
+    }
+
+    /* ===== CONCEPT BAND ===== */
+    .concept-band {
+      background: var(--color-primary);
+      color: #fff;
+      padding: 60px 24px;
+      text-align: center;
+    }
+
+    .concept-band h2 {
+      color: #fff;
+      font-size: clamp(22px, 4vw, 38px);
+      margin-bottom: 20px;
+    }
+
+    .concept-band p {
+      color: rgba(255,255,255,0.82);
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
+    /* ===== PROJECTS ===== */
+    .projects {
+      background: var(--color-light);
+    }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+      margin-top: 40px;
+    }
+
+    .project-card {
+      background: #fff;
+      border-radius: 6px;
+      overflow: hidden;
+      border: 1px solid var(--color-mid);
+    }
+
+    .project-card-img {
+      aspect-ratio: 16/9;
+      overflow: hidden;
+    }
+
+    .project-card-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+
+    .project-card:hover .project-card-img img { transform: scale(1.04); }
+
+    .project-card-body {
+      padding: 24px;
+    }
+
+    .project-tag {
+      display: inline-block;
+      background: var(--color-mid);
+      color: var(--color-primary);
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      padding: 3px 10px;
+      border-radius: 2px;
+      margin-bottom: 10px;
+    }
+
+    .project-card h3 {
+      font-family: var(--font-heading);
+      font-size: 20px;
+      font-weight: 400;
+      margin-bottom: 10px;
+      letter-spacing: 0.04em;
+    }
+
+    .project-card p {
+      font-size: 14px;
+      color: #555;
+      margin-bottom: 0;
+    }
+
+    /* ===== BENEFITS ===== */
+    .benefits {
+      background: var(--color-dark);
+      color: #fff;
+    }
+
+    .benefits h2 { color: #fff; }
+    .benefits .section-label { color: var(--color-accent); }
+
+    .benefit-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+      margin-top: 40px;
+    }
+
+    .benefit-item {
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 6px;
+      padding: 28px;
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+
+    .benefit-num {
+      font-family: var(--font-heading);
+      font-size: 36px;
+      color: var(--color-accent);
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .benefit-item h3 {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      letter-spacing: 0.04em;
+    }
+
+    .benefit-item p {
+      font-size: 13px;
+      color: rgba(255,255,255,0.65);
+      margin-bottom: 0;
+    }
+
+    /* ===== FOR WHO ===== */
+    .for-who {
+      background: var(--color-mid);
+    }
+
+    .who-list {
+      margin-top: 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .who-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      background: #fff;
+      padding: 20px 24px;
+      border-radius: 6px;
+      border-left: 4px solid var(--color-primary);
+    }
+
+    .who-item p { margin: 0; font-size: 16px; }
+
+    /* ===== CTA ===== */
+    .cta {
+      background: var(--color-accent);
+      text-align: center;
+      padding: 80px 24px;
+    }
+
+    .cta h2 {
+      font-family: var(--font-heading);
+      color: #fff;
+      font-size: clamp(26px, 4vw, 42px);
+      margin-bottom: 16px;
+    }
+
+    .cta p {
+      color: rgba(255,255,255,0.85);
+      margin-bottom: 40px;
+      font-size: 16px;
+    }
+
+    .btn-cta {
+      display: inline-block;
+      background: #fff;
+      color: var(--color-accent);
+      padding: 18px 56px;
+      border-radius: 3px;
+      text-decoration: none;
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      transition: opacity 0.2s;
+    }
+    .btn-cta:hover { opacity: 0.88; }
+
+    .cta-note {
+      margin-top: 20px !important;
+      font-size: 13px !important;
+      color: rgba(255,255,255,0.65) !important;
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: var(--color-dark);
+      color: rgba(255,255,255,0.4);
+      text-align: center;
+      padding: 32px 24px;
+      font-size: 13px;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 640px) {
+      .about-grid { grid-template-columns: 1fr; }
+      .project-grid { grid-template-columns: 1fr; }
+      .benefit-list { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg">
+    <img src="photos/hero.webp" alt="茶山通りの風景" onerror="this.style.display='none'">
+  </div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <span class="hero-tag">茶山サポーター 募集中</span>
+    <h1 class="hero-copy">帰ってくる仲間に、<br>なりませんか。</h1>
+    <p class="hero-sub">下関・茶山通りに関わる、新しい関係のカタチ。<br>暮らすように、地域とつながる。</p>
+    <a href="#form" class="btn-hero">サポーターになる</a>
+  </div>
+</section>
+
+<!-- ABOUT CHAYAMA -->
+<section class="about">
+  <div class="inner">
+    <p class="section-label">About Chayama</p>
+    <h2>茶山ってどんなところ？</h2>
+    <div class="about-grid">
+      <div>
+        <p>下関駅のすぐそば、路地裏にひっそりとある小さなコミュニティ。<br>昔ながらの建物が並ぶ茶山通りでは、空き家が宿になり、畑が生まれ、まちの仲間が集まってきています。</p>
+        <p>古い街並みを活かしながら、新しい人の流れをつくる。<br>「おもし路地 SUMMIT」のような祭りが生まれ、NPOが子どもたちの学びの場をつくり、宿が旅人とまちをつなぐ。</p>
+        <p>茶山は今、静かに、でも着実に変わっています。</p>
+      </div>
+      <div class="about-photo">
+        <img src="photos/chayama01.webp" alt="茶山通りの風景" onerror="this.parentElement.innerHTML='<div class=\'photo-placeholder\'>写真を追加してください</div>'">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONCEPT BAND -->
+<div class="concept-band">
+  <div class="inner">
+    <h2>移住しなくていい。<br>年に一度でいい。<br>つながっていれば、それでいい。</h2>
+    <p>「関係人口」という言葉があります。住んでいなくても、その地域に関わり続ける人たち。茶山サポーターは、そんな関わりしろをつくる仕組みです。</p>
+  </div>
+</div>
+
+<!-- PROJECTS -->
+<section class="projects">
+  <div class="inner">
+    <p class="section-label">Projects</p>
+    <h2>こんな関わり方があります</h2>
+    <p>興味のあるプロジェクトを選んで、自分のペースで関わってください。</p>
+    <div class="project-grid">
+
+      <div class="project-card">
+        <div class="project-card-img">
+          <img src="photos/omoshi.webp" alt="おもし路地" onerror="this.parentElement.innerHTML='<div class=\'photo-placeholder\' style=\'background:#e8dfd0;display:flex;align-items:center;justify-content:center;height:100%;color:#999;font-size:13px;\'>おもし路地</div>'">
+        </div>
+        <div class="project-card-body">
+          <span class="project-tag">まちづくり</span>
+          <h3>おもし路地</h3>
+          <p>古い建物が新しい価値を持って生まれ変わる、茶山通りのリノベーション活動。まちの変化を一緒に体験します。</p>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-card-img">
+          <img src="photos/people01.webp" alt="カナノワ" onerror="this.parentElement.innerHTML='<div class=\'photo-placeholder\' style=\'background:#e8dfd0;display:flex;align-items:center;justify-content:center;height:100%;color:#999;font-size:13px;\'>カナノワ</div>'">
+        </div>
+        <div class="project-card-body">
+          <span class="project-tag">子ども・教育</span>
+          <h3>カナノワとの探求学習</h3>
+          <p>NPO法人カナノワが行うキャリア教育・職場体験に同行。子どもたちの学びの場に、大人として関わります。</p>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-card-img">
+          <img src="photos/people02.webp" alt="シティプロモーション" onerror="this.parentElement.innerHTML='<div class=\'photo-placeholder\' style=\'background:#e8dfd0;display:flex;align-items:center;justify-content:center;height:100%;color:#999;font-size:13px;\'>シティプロ</div>'">
+        </div>
+        <div class="project-card-body">
+          <span class="project-tag">発信・PR</span>
+          <h3>シティプロモーション参加</h3>
+          <p>「可能性を築くまち・下関」の発信活動に参加。離れた場所から下関の魅力を伝える担い手になれます。</p>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-card-img">
+          <img src="photos/chayama02.webp" alt="茶山農園" onerror="this.parentElement.innerHTML='<div class=\'photo-placeholder\' style=\'background:#e8dfd0;display:flex;align-items:center;justify-content:center;height:100%;color:#999;font-size:13px;\'>茶山農園</div>'">
+        </div>
+        <div class="project-card-body">
+          <span class="project-tag">農業・暮らし</span>
+          <h3>茶山農園 農業体験</h3>
+          <p>茶山の農園で土に触れる体験。季節ごとに訪れ、まちの人と一緒に畑をつくります。</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- BENEFITS -->
+<section class="benefits">
+  <div class="inner">
+    <p class="section-label">Benefits</p>
+    <h2>サポーターになると</h2>
+    <div class="benefit-list">
+
+      <div class="benefit-item">
+        <span class="benefit-num">01</span>
+        <div>
+          <h3>タケザキ宿泊権利</h3>
+          <p>茶山の路地裏に生まれた宿「NeighborsStay TAKEZAKI」に泊まれる。まちの日常に溶け込む、特別な宿泊体験。</p>
+        </div>
+      </div>
+
+      <div class="benefit-item">
+        <span class="benefit-num">02</span>
+        <div>
+          <h3>鍵印ソース お仕事体験</h3>
+          <p>下関が誇る老舗・鍵印ソースの現場を体験。地元の食文化と職人の仕事を間近で知れます。</p>
+        </div>
+      </div>
+
+      <div class="benefit-item">
+        <span class="benefit-num">03</span>
+        <div>
+          <h3>茶山農園 農業体験</h3>
+          <p>畑に入って、土を触って、まちの人と一緒に作物を育てる。体を使った地域との関わり。</p>
+        </div>
+      </div>
+
+      <div class="benefit-item">
+        <span class="benefit-num">04</span>
+        <div>
+          <h3>カナノワ 探求学習の同行</h3>
+          <p>子どもたちのキャリア教育・職場体験に大人として同行。学びの現場に立ち会う体験。</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FOR WHO -->
+<section class="for-who">
+  <div class="inner">
+    <p class="section-label">For Who</p>
+    <h2>こんな方に向けています</h2>
+    <div class="who-list">
+      <div class="who-item">
+        <p>下関出身で、今は離れているけれど、なんか貢献したいと思っている</p>
+      </div>
+      <div class="who-item">
+        <p>茶山や下関に縁があって、また関わりたいと思っている</p>
+      </div>
+      <div class="who-item">
+        <p>「移住」はハードルが高いけれど、地域に関わる入口を探している</p>
+      </div>
+      <div class="who-item">
+        <p>子どもの教育や、まちづくり・農業など、地域課題に関心がある</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PHOTO GALLERY (optional) -->
+<section style="background:#fff; padding: 60px 24px;">
+  <div class="inner">
+    <div style="display:grid; grid-template-columns: repeat(3, 1fr); gap: 12px;">
+      <div style="aspect-ratio:1; overflow:hidden; border-radius:4px;">
+        <img src="photos/gallery01.webp" alt="" style="width:100%;height:100%;object-fit:cover;display:block;" onerror="this.parentElement.style.display='none'">
+      </div>
+      <div style="aspect-ratio:1; overflow:hidden; border-radius:4px;">
+        <img src="photos/gallery02.webp" alt="" style="width:100%;height:100%;object-fit:cover;display:block;" onerror="this.parentElement.style.display='none'">
+      </div>
+      <div style="aspect-ratio:1; overflow:hidden; border-radius:4px;">
+        <img src="photos/people03.webp" alt="" style="width:100%;height:100%;object-fit:cover;display:block;" onerror="this.parentElement.style.display='none'">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta" id="form">
+  <h2>さあ、帰ってくる仲間に<br>なりませんか。</h2>
+  <p>茶山サポーターへの申し込みはGoogleフォームから。<br>まずは気軽にエントリーしてください。</p>
+  <a href="FORM_URL_HERE" class="btn-cta" target="_blank" rel="noopener">サポーターに申し込む</a>
+  <p class="cta-note">※ 申し込みフォームのURLは準備中です</p>
+</section>
+
+<footer>
+  <p>&copy; 2026 茶山サポーター / 下関・茶山通り</p>
+</footer>
+
+</body>
+</html>
